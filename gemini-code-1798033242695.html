@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>北海道 8D7N 滑雪＋泡湯手冊（2027/1/23–1/30）</title>
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef4fa;
+      --ink: #132238;
+      --muted: #556982;
+      --primary: #1d5fa7;
+      --primary-dark: #134378;
+      --accent: #0ea5e9;
+      --warm: #d97706;
+      --warm-bg: #fef3c7;
+      --danger-bg: #fee2e2;
+      --danger-ink: #991b1b;
+      --border: #dce6f0;
+      --shadow: 0 6px 20px rgba(19, 34, 56, 0.06);
+      --nav-height: 70px;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(var(--nav-height) + 28px);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(14, 165, 233, 0.14), transparent 42%),
+        radial-gradient(circle at 10% 15%, rgba(29, 95, 167, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 頂部雪國橫幅 */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f294a 0%, #1d5fa7 58%, #38bdf8 100%);
+      color: #fff;
+      padding: 22px 18px 24px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 28px rgba(15, 41, 74, 0.18);
+    }
+
+    .hero::before {
+      content: "❄ ⛷ ♨ ❄";
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      font-size: 15px;
+      letter-spacing: 6px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .meta-chip strong {
+      display: block;
+      font-size: 11px;
+      opacity: 0.82;
+      font-weight: 500;
+    }
+
+    .section {
+      display: none;
+      padding: 16px 14px 0;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 每日日期選擇列 */
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      scrollbar-width: none;
+    }
+
+    .day-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      min-width: 72px;
+    }
+
+    .day-pill span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 95, 167, 0.28);
+    }
+
+    .day-pill.active span {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .tag-warm {
+      background: var(--warm-bg);
+      color: #92400e;
+    }
+
+    .tag-alert {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+    }
+
+    /* 時間軸 */
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      padding-bottom: 14px;
+      border-left: 2px solid #cbdcf0;
+      margin-left: 4px;
+    }
+
+    .timeline-item:last-child {
+      border-left-color: transparent;
+      padding-bottom: 2px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    }
+
+    .time-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .activity-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .activity-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid #c5dcf3;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .map-btn:hover {
+      background: #dcebfa;
+    }
+
+    /* 美食與清單 */
+    .food-group {
+      margin-bottom: 10px;
+    }
+
+    .food-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 6px;
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+
+    .clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .alert-box {
+      background: var(--warm-bg);
+      border-left: 4px solid var(--warm);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: #451a03;
+      margin-top: 10px;
+    }
+
+    .danger-box {
+      background: var(--danger-bg);
+      border-left: 4px solid #dc2626;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: var(--danger-ink);
+      margin-top: 10px;
+    }
+
+    /* 住宿卡片 */
+    .hotel-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fbfdff;
+    }
+
+    .hotel-dates {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hotel-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+
+    .hotel-addr {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* 行李與穿搭分頁切換 */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sub-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(19, 34, 56, 0.08);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 6px;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* 預算表格與進度條 */
+    .budget-summary {
+      background: linear-gradient(135deg, #134378, #1d5fa7);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .budget-big {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .budget-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 13px;
+    }
+
+    .budget-row:last-child {
+      border-bottom: none;
+    }
+
+    .budget-amount {
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .budget-amount small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* 底部導航列 */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 100;
+      box-shadow: 0 -4px 18px rgba(19, 34, 56, 0.06);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+
+    .nav-btn .ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn.active .ico {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-badge">❄ 北海道粉雪＆溫泉之旅 · 2 人同行</div>
+      <h1>2027/1/23 – 1/30（8天7夜）</h1>
+      <p class="hero-sub">札幌・小樽・富良野滑雪・旭川動物園＆溫泉・薄野收尾</p>
+      <div class="hero-meta">
+        <div class="meta-chip">
+          <strong>航班 HB880 / HB881</strong>
+          1/23 09:15–15:00 · 1/30 16:15–21:30
+        </div>
+        <div class="meta-chip">
+          <strong>總預算（約 1 HKD ≈ 20.64 JPY）</strong>
+          HKD 50,000（約 ¥1,032,000）
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. 每日行程 -->
+    <main id="tab-itinerary" class="section active">
+      <div class="day-strip" id="dayStrip"></div>
+      <div id="dayContent"></div>
+
+      <div class="card">
+        <h2 class="card-title">🍜 精選美食與伴手禮筆記 <span class="tag">札幌＆周邊</span></h2>
+        <div class="food-group">
+          <div class="food-group-title">海鮮與蟹料理</div>
+          <ul class="clean-list">
+            <li><strong>カキ小屋ルンゴカーニバル（狸小路）：</strong>南3条西4-20-1，14:00–22:00，生蠔價格親民（原筆記標示唔使 NT$30／隻，以現場報價為準）。</li>
+            <li><strong>かにざんまい 札幌本店（薄野）：</strong>11:00–23:00，蟹＋壽司放題。</li>
+            <li><strong>札幌場外市場 まるさん亭：</strong>約 2kg 皇帝蟹 ¥16,000 即煮（視當日供應）。</li>
+            <li><strong>白老町 活かに本舗 かに王：</strong>竹浦113-13，09:00–17:00，水槽現挑蟹（位置較偏南，建議視路線彈性安排）。</li>
+            <li><strong>なごやか亭 迴轉壽司：</strong>柚子皮腰果豆皮壽司、布甸。</li>
+          </ul>
+        </div>
+        <div class="food-group">
+          <div class="food-group-title">烤肉、燒肉、豚丼與漢堡</div>
+          <ul class="clean-list">
+            <li><strong>成吉思汗烤羊肉：</strong>炭火兜ひつじ；另有だるま本店（1954 老店）、しろくま（即叫即切）、札幌啤酒園（放題＋生啤）。羊肉放中間、洋蔥芽菜圍邊吸肉汁，外套收好防油煙。</li>
+            <li><strong>塩ホルモン 炭や：</strong>鹽味燒肉，免醬汁。</li>
+            <li><strong>十勝豚丼 いっぴん 北十条店：</strong>推介雙拼，飯與肉份量可自選。</li>
+            <li><strong>ジャクソンビル moyuk SAPPORO 店（B2）：</strong>二世谷芝士牛肉漢堡，¥2,000 有找，薯條用北海道薯仔。</li>
+            <li><strong>札幌車站附近十勝和牛：</strong>店名待補充確認。</li>
+          </ul>
+        </div>
+        <div class="food-group">
+          <div class="food-group-title">甜點、軟雪糕、便利店與伴手禮</div>
+          <ul class="clean-list">
+            <li><strong>Anto Chato 軟雪糕（狸小路）：</strong>原味＋福吉茶粉、雪豆大福。</li>
+            <li><strong>ESPRESSO D WORKS ココノススキノ：</strong>「人生布甸」。</li>
+            <li><strong>芭菲、咖啡、酒、佐藤：</strong>深夜芭菲。</li>
+            <li><strong>山中牧場牛乳軟雪糕：</strong>北海道僅兩處可吃，留意販售點與冬季營業時間。</li>
+            <li><strong>Lawson：</strong>約 HK$15 暖湯與宵夜補給。</li>
+            <li><strong>伴手禮：</strong>新千歲機場 BLUE POND 焦糖甜點、小樽百年老店 かま栄 現炸魚板。</li>
+          </ul>
+        </div>
+        <div class="danger-box">
+          <strong>⚠️ 避雷提醒：</strong>二世谷烤蠔放題小屋已結業，2027 年 3 月才重開，本次 1 月行程去不到。
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. 交通 -->
+    <section id="tab-transport" class="section">
+      <div class="card">
+        <h2 class="card-title">🚆 全程大眾運輸路線與估算 <span class="tag">不自駕</span></h2>
+        <p class="card-subtitle">以 2 人合計估算（JPY），實際票價與班次以當日 JR／巴士公告為準。</p>
+        <ul class="clean-list">
+          <li><strong>1/23 新千歲機場 → 札幌站：</strong>JR 快速 Airport（約 37–40 分鐘，2 人約 ¥2,400）。</li>
+          <li><strong>1/24 札幌 ↔ 小樽：</strong>JR 函館本線（單程約 35–45 分鐘，來回 2 人約 ¥3,200）。</li>
+          <li><strong>1/25 札幌 → 富良野：</strong>JR 特急＋根室本線（通常於瀧川轉乘，乘車約 2h15m–2h35m，2 人約 ¥7,500；冬季班次少，務必先查時刻）。</li>
+          <li><strong>1/25–1/27 富良野站前 ↔ 富良野滑雪場：</strong>冬季巴士或計程車（約 15–20 分鐘；巴士單程每人約 ¥500–¥700，計程車約 ¥2,000–¥2,800／車）。</li>
+          <li><strong>1/27 富良野 → 旭川：</strong>薰衣草號巴士（Lavender Bus）或 JR 富良野線（約 1h15m–1h25m，2 人約 ¥2,300）。</li>
+          <li><strong>1/28 旭川站前 ↔ 旭川動物園：</strong>旭川電氣軌道巴士（約 40–45 分鐘，來回 2 人約 ¥2,000）。</li>
+          <li><strong>1/29 旭川 → 札幌 → 薄野：</strong>JR 特急 Kamui/Lilac（約 1h25m–1h35m，2 人約 ¥10,500；全車指定席建議提早劃位）＋ 地下鐵南北線往薄野（約 5 分鐘，2 人約 ¥460）。</li>
+          <li><strong>1/30 札幌站 → 新千歲機場：</strong>JR 快速 Airport（約 37–40 分鐘，2 人約 ¥2,400；16:15 航班建議 13:00 前到機場）。</li>
+        </ul>
+        <div class="alert-box">
+          <strong>雪地移動重點：</strong>冬季北海道不建議自駕（即使有雪胎也不建議）。雪地走路慢、拖大行李吃力，建議善用飯店寄放並預留風雪延誤緩衝。
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 住宿 -->
+    <section id="tab-stay" class="section">
+      <div class="card">
+        <h2 class="card-title">🏨 7 晚住宿資訊與地址</h2>
+        <div class="hotel-card">
+          <div class="hotel-dates">1/23 – 1/25（2 晚 · 已訂）</div>
+          <div class="hotel-name">HOTEL MYSTAYS 札幌站北口</div>
+          <div class="hotel-addr">北海道札幌市北區北8條西4-15（〒060-0808）</div>
+          <div class="btn-row">
+            <a class="map-btn" href="https://maps.google.com/?q=HOTEL+MYSTAYS+Sapporo+Station" target="_blank" rel="noopener">📍 開啟 Google Map</a>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-dates">1/25 – 1/27（2 晚 · 已訂）</div>
+          <div class="hotel-name">富良野自然酒店（Furano Natulux Hotel）</div>
+          <div class="hotel-addr">北海道富良野市朝日町1-35（〒076-0026）· JR 富良野站前步行約 1 分鐘，有溫泉／浴場</div>
+          <div class="btn-row">
+            <a class="map-btn" href="https://maps.google.com/?q=Furano+Natulux+Hotel" target="_blank" rel="noopener">📍 開啟 Google Map</a>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-dates">1/27 – 1/29（2 晚 · 已訂）</div>
+          <div class="hotel-name">旭川普樂美雅凱賓酒店（Premier Hotel CABIN Asahikawa）</div>
+          <div class="hotel-addr">北海道旭川市1條通7丁目（〒070-0031）· 旭川站步行約 3 分鐘，館內有天然溫泉與桑拿</div>
+          <div class="btn-row">
+            <a class="map-btn" href="https://maps.google.com/?q=Premier+Hotel+CABIN+Asahikawa" target="_blank" rel="noopener">📍 開啟 Google Map</a>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-dates">1/29 – 1/30（1 晚 · 未訂）</div>
+          <div class="hotel-name">薄野區飯店（待預訂）</div>
+          <div class="hotel-addr">建議選札幌市中央區薄野／地鐵站 5 分鐘內，方便晚餐與隔天去機場</div>
+          <div class="btn-row">
+            <a class="map-btn" href="https://maps.google.com/?q=Susukino+Sapporo" target="_blank" rel="noopener">📍 查看薄野地圖</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 行李 / 穿搭 / 需知 -->
+    <section id="tab-gear" class="section">
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="checklist">打包清單</button>
+        <button class="sub-tab" data-sub="outfit">滑雪＆穿搭</button>
+        <button class="sub-tab" data-sub="notes">健康＆需知</button>
+      </div>
+
+      <div id="sub-checklist" class="card">
+        <h2 class="card-title">🎒 行前準備與行李勾選</h2>
+        <p class="card-subtitle">點擊項目可標記已準備（會自動保存在本機瀏覽器）。</p>
+        <div id="checklistContainer"></div>
+      </div>
+
+      <div id="sub-outfit" class="card" style="display:none;">
+        <h2 class="card-title">⛷️ 滑雪採購＆玉米式穿搭</h2>
+        <div class="food-group">
+          <div class="food-group-title">Decathlon 參考清單（原筆記台幣估價）</div>
+          <ul class="clean-list">
+            <li>底層 BL100（約 $249／件）、中層 MH100（約 $199 特價，半拉鏈）</li>
+            <li>滑雪褸 Wedze 100（約 $1,749，留意雪裙＋雪票袋）</li>
+            <li>滑雪褲 Wedze 100 <strong>單板版</strong>（約 $1,749；<strong>勿買 $1,249 雙板版</strong>，太窄塞不進護臀）</li>
+            <li>面罩 NINJA（約 $499）、另可對照「Decathlon 10 個雪地必買好物」挑選</li>
+            <li><strong>避坑：</strong>Decathlon 護具不建議買；手套、雪鏡去其他專門店買；Decathlon 雪靴（NT$1,300 以下）防水防污佳但防滑／保暖一般，冰面需加冰爪。</li>
+          </ul>
+        </div>
+        <div class="food-group">
+          <div class="food-group-title">淘寶／自備＆玩雪小物</div>
+          <ul class="clean-list">
+            <li>護臀墊（砵仔糕墊）、護腕、護具全套、速乾底層、保暖中層、羽絨背心、頭盔、雪鏡</li>
+            <li><strong>雪襪分左右腳</strong>，不要穿錯；魔術貼面罩配冷帽最方便</li>
+            <li>防凍貼、暖包（鞋用款；<strong>貼式暖包勿直接貼皮膚</strong>）；雪盆、雪夾（鴨仔）可問酒店或去 Daiso／Don Quijote 找。</li>
+          </ul>
+        </div>
+        <div class="food-group">
+          <div class="food-group-title">日常「玉米式」穿搭（室內暖氣強，好穿脫）</div>
+          <ul class="clean-list">
+            <li>底層 Montbell 保暖速乾＋滑雪襪；中層長袖＋Uniqlo 羽絨背心（HEATTECH 穿到皮膚不舒服勿勉強）；外層 Columbia Omni-Heat 抓毛或防風防水外套。</li>
+            <li>鞋底認住 <strong>Vibram Arctic Grip A.T.</strong> 或加冰爪；重點遮住<strong>脖子、手腕、耳朵</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="sub-notes" class="card" style="display:none;">
+        <h2 class="card-title">🌡️ 天氣、健康與滑雪需知</h2>
+        <ul class="clean-list">
+          <li><strong>單板學習：</strong>從零到滑行約需 9–12 小時（0–3h 企姿煞車、4–7h 落葉飄、8–12h 換刃 S 彎）。出發前先看初學者單板教學與安全跌倒姿勢影片；2027 年 1–3 月教練及早預約。</li>
+          <li><strong>氣溫與雪況：</strong>札幌夜晚近 -10°C，富良野低溫可達 -20°C 以下（曾見 -24°C）；氣象廳預測日本海側偏冷、雪量偏少。雪會傷頭髮（類似海水），記得帶護髮用品。</li>
+          <li><strong>乾燥與電池：</strong>室內暖氣濕度可降至約 20%，帶面膜、保濕乳液／Curel 美容油、睡覺可戴口罩或用加濕器；低溫掉電快，<strong>行動電源必備</strong>。</li>
+          <li><strong>流感與保險：</strong>北海道流感爆發早且嚴重（部分地區達警報級別，發燒可近 40°C，早期快測可能陰性），口罩與常備藥帶齊；務必買<strong>滑雪保障＋旅遊不便險（含航班延誤）</strong>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 預算 -->
+    <section id="tab-budget" class="section">
+      <div class="budget-summary">
+        <div class="budget-sub">2 人總預算目標（JPY / HKD 參考匯率 20.64）</div>
+        <div class="budget-big">¥1,032,000 JPY</div>
+        <div class="budget-sub">約 HKD 50,000（每人平均約 ¥516,000 / HKD 25,000）</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">💴 預算分配參考區間（2 人合計）</h2>
+        <div class="budget-row">
+          <div><strong>機票（HB880/HB881 來回 × 2）</strong><br><span style="font-size:12px;color:var(--muted)">視票價與行李方案而定</span></div>
+          <div class="budget-amount">¥140k – ¥200k<small>~HKD 6.8k – 9.7k</small></div>
+        </div>
+        <div class="budget-row">
+          <div><strong>住宿（7 晚：6 已訂＋1 薄野）</strong><br><span style="font-size:12px;color:var(--muted)">1 月下旬旺季，建議盡快訂薄野</span></div>
+          <div class="budget-amount">¥160k – ¥240k<small>~HKD 7.8k – 11.6k</small></div>
+        </div>
+        <div class="budget-row">
+          <div><strong>滑雪（纜車＋租借／裝備＋教練）</strong><br><span style="font-size:12px;color:var(--muted)">含 Day 4 全天＋Day 5 早場</span></div>
+          <div class="budget-amount">¥180k – ¥280k<small>~HKD 8.7k – 13.6k</small></div>
+        </div>
+        <div class="budget-row">
+          <div><strong>交通（JR＋巴士＋地鐵／短程計程車）</strong><br><span style="font-size:12px;color:var(--muted)">全程大眾運輸</span></div>
+          <div class="budget-amount">¥55k – ¥75k<small>~HKD 2.7k – 3.6k</small></div>
+        </div>
+        <div class="budget-row">
+          <div><strong>餐飲＋泡湯／門票</strong><br><span style="font-size:12px;color:var(--muted)">含動物園門票、海鮮、烤肉、甜點</span></div>
+          <div class="budget-amount">¥120k – ¥160k<small>~HKD 5.8k – 7.8k</small></div>
+        </div>
+        <div class="budget-row">
+          <div><strong>購物／伴手禮／預備金</strong><br><span style="font-size:12px;color:var(--muted)">寶可夢中心、手信、雪天緩衝</span></div>
+          <div class="budget-amount">¥77k – ¥257k<small>~HKD 3.7k – 12.5k</small></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部導航列 -->
+  <nav class="bottom-nav" aria-label="主導航">
+    <button class="nav-btn active" data-tab="tab-itinerary">
+      <span class="ico">📅</span>
+      <span>每日行程</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-transport">
+      <span class="ico">🚆</span>
+      <span>交通</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-stay">
+      <span class="ico">🏨</span>
+      <span>住宿</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-gear">
+      <span class="ico">🎒</span>
+      <span>行李</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-budget">
+      <span class="ico">💴</span>
+      <span>預算</span>
+    </button>
+  </nav>
+
+  <script>
+    const DAYS = [
+      {
+        day: "Day 1",
+        date: "1/23 六",
+        title: "抵新千歲 → 札幌站北口 → 寶可夢中心 → 美食與泡湯",
+        stay: "HOTEL MYSTAYS 札幌站北口",
+        estSpend: "約 ¥18,000–¥25,000（2人現場餐飲/交通/溫泉）",
+        items: [
+          { time: "09:15–15:00", title: "HB880 香港 → 新千歲機場", note: "入境、領取行李，準備搭 JR 進市區。" },
+          { time: "15:30–16:20", title: "JR 快速 Airport → 札幌站", note: "約 37–40 分鐘；2 人約 ¥2,400。" },
+          { time: "16:20–16:45", title: "前往 HOTEL MYSTAYS 札幌站北口", note: "步行約 5–8 分鐘辦理入住與放行李。", maps: [{ label: "MYSTAYS 札幌站北口", q: "HOTEL MYSTAYS Sapporo Station" }] },
+          { time: "17:00–18:30", title: "寶可夢中心札幌（大丸札幌店 8F）", note: "第一天順路逛寶可夢中心與札幌站周邊。", maps: [{ label: "寶可夢中心札幌", q: "Pokemon Center Sapporo" }] },
+          { time: "18:30–22:30", title: "狸小路／薄野晚餐、生蠔、甜點與泡湯", note: "可選成吉思汗烤肉、鹽味燒肉、moyuk 二世谷芝士漢堡、狸小路生蠔、Anto Chato 軟雪糕或深夜芭菲；視體力泡湯後回飯店。", maps: [
+            { label: "狸小路商店街", q: "Tanukikoji Shopping Street Sapporo" },
+            { label: "moyuk SAPPORO", q: "moyuk SAPPORO" },
+            { label: "COCONO SUSUKINO", q: "COCONO SUSUKINO" }
+          ]}
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "1/24 日",
+        title: "小樽一日遊（運河、かま栄魚板、海鮮、天狗山）→ 札幌",
+        stay: "HOTEL MYSTAYS 札幌站北口",
+        estSpend: "約 ¥16,000–¥23,000（2人含來回 JR 約 ¥3,200）",
+        items: [
+          { time: "08:30–09:20", title: "JR 札幌站 → 小樽站", note: "約 35–45 分鐘；單程每人約 ¥750–¥850。" },
+          { time: "09:30–12:00", title: "小樽運河、堺町通與 かま栄 現炸魚板", note: "散步逛街並品嚐百年老店現炸魚板。", maps: [
+            { label: "小樽運河", q: "Otaru Canal" },
+            { label: "かま栄 小樽", q: "Kamaei Otaru" }
+          ]},
+          { time: "12:00–13:30", title: "小樽海鮮午餐", note: "三角市場或壽司店享用海鮮丼／壽司。", maps: [{ label: "小樽三角市場", q: "Otaru Sankaku Market" }] },
+          { time: "13:30–16:30", title: "小樽續逛或小樽天狗山", note: "視纜車營運與雪況安排；16:45 左右搭 JR 回札幌。", maps: [{ label: "小樽天狗山", q: "Mt. Tengu Otaru" }] },
+          { time: "18:00–21:30", title: "札幌晚餐（十勝豚丼 いっぴん／なごやか亭／Lawson）", note: "北十条店雙拼豚丼、迴轉壽司或 Lawson 買約 HK$15 湯回飯店。", maps: [
+            { label: "十勝豚丼 いっぴん 北十条店", q: "十勝豚丼 いっぴん 北十条店" },
+            { label: "なごやか亭", q: "Nagoyakatei Sapporo" }
+          ]}
+        ]
+      },
+      {
+        day: "Day 3",
+        date: "1/25 一",
+        title: "札幌 → 富良野自然酒店 → 富良野踩點與晚餐",
+        stay: "富良野自然酒店（Furano Natulux Hotel）",
+        estSpend: "約 ¥20,000–¥28,000（2人含 JR 約 ¥7,500）",
+        items: [
+          { time: "09:00–11:30", title: "JR 札幌 → 富良野", note: "通常於瀧川站轉乘根室本線，乘車約 2h15m–2h35m；冬季班次少請先查表。" },
+          { time: "11:30–11:35", title: "富良野自然酒店寄放行李", note: "JR 富良野站前步行約 1 分鐘；15:00 後入住。", maps: [{ label: "富良野自然酒店", q: "Furano Natulux Hotel" }] },
+          { time: "12:00–15:00", title: "富良野午餐＋確認滑雪租借／教練集合點", note: "巴士或計程車往返雪場約 15–20 分鐘；也可順便領取／試穿租借裝備。", maps: [{ label: "富良野滑雪場", q: "Furano Ski Resort" }] },
+          { time: "17:30–21:00", title: "富良野晚餐＋酒店泡湯", note: "富良野咖哩蛋包飯或站前餐廳，回酒店泡溫泉／浴場。", maps: [{ label: "JR 富良野站", q: "Furano Station" }] }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "1/26 二",
+        title: "富良野滑雪全天（教練課＋裝備＋溫泉）",
+        stay: "富良野自然酒店（Furano Natulux Hotel）",
+        estSpend: "另計教練/租借/纜車；當日餐飲與接駁約 ¥12,000–¥18,000",
+        items: [
+          { time: "07:30–08:15", title: "早餐並穿好滑雪底層、護具與雪襪", note: "雪襪分左右腳勿穿錯；護臀墊、護腕與護目鏡準備好。" },
+          { time: "08:15–09:00", title: "前往富良野滑雪場報到", note: "依教練預約點前往富良野 ZONE 或北之峰 ZONE（約 15–20 分鐘）。", maps: [{ label: "富良野滑雪場 富良野 ZONE", q: "Furano Zone Furano Ski Resort" }] },
+          { time: "09:30–15:30", title: "滑雪教練指導＋自由滑", note: "單板從零到滑行約需 9–12 小時；中間於雪場簡餐休息。" },
+          { time: "16:00–21:30", title: "還裝備、回酒店泡湯與晚餐", note: "泡湯舒緩肌肉，並建議提前把隔天行李收好。" }
+        ]
+      },
+      {
+        day: "Day 5",
+        date: "1/27 三",
+        title: "富良野早場滑雪 → 下午往旭川 → 凱賓酒店＋天然溫泉",
+        stay: "旭川普樂美雅凱賓酒店",
+        estSpend: "約 ¥16,000–¥22,000（2人含往旭川約 ¥2,300）",
+        items: [
+          { time: "06:45–07:30", title: "早餐、退房並寄放行李", note: "建議前晚先整理好行李，早上直接寄放酒店櫃檯。" },
+          { time: "08:30–11:30", title: "富良野早場滑雪（約 3 小時）", note: "11:30 前準時歸還裝備並搭車回酒店取行李、往富良野站／巴士站。" },
+          { time: "13:30–14:55", title: "薰衣草號巴士或 JR 富良野線 → 旭川站", note: "約 1h15m–1h25m；2 人約 ¥2,300。可先在站前簡餐或帶車上吃。", maps: [{ label: "旭川站", q: "Asahikawa Station" }] },
+          { time: "15:00–17:30", title: "入住凱賓酒店＋逛買物公園／AEON", note: "步行約 3 分鐘到酒店放行李，下午逛旭川買物公園與 AEON MALL 旭川站前。", maps: [
+            { label: "旭川普樂美雅凱賓酒店", q: "Premier Hotel CABIN Asahikawa" },
+            { label: "旭川買物公園", q: "Asahikawa Heiwa Dori Shopping Park" },
+            { label: "AEON MALL 旭川站前", q: "AEON MALL Asahikawa Ekimae" }
+          ]},
+          { time: "17:30–21:30", title: "泡天然溫泉桑拿＋三條通晚餐", note: "先回酒店泡天然溫泉與桑拿，晚上往三條通吃成吉思汗烤肉或居酒屋。", maps: [{ label: "旭川三條通", q: "Sanroku Asahikawa" }] }
+        ]
+      },
+      {
+        day: "Day 6",
+        date: "1/28 四",
+        title: "旭川動物園（企鵝散步）＋ 旭川溫泉／市區美食",
+        stay: "旭川普樂美雅凱賓酒店",
+        estSpend: "約 ¥15,000–¥20,000（2人含巴士與門票約 ¥4,000）",
+        items: [
+          { time: "09:00–09:45", title: "旭川站前搭巴士 → 旭川動物園", note: "約 40–45 分鐘；冬季 10:30 開園、15:30 閉園（15:00 停止入園）。", maps: [{ label: "旭川動物園", q: "Asahiyama Zoo" }] },
+          { time: "10:30–15:00", title: "旭川動物園遊覽與冬季企鵝散步", note: "留意當日企鵝散步場次與雪況公告，15:15 左右搭巴士回市區。" },
+          { time: "16:30–21:30", title: "酒店天然溫泉＋旭川拉麵／站前晚餐", note: "泡湯暖身後品嚐旭川拉麵或站前美食。" }
+        ]
+      },
+      {
+        day: "Day 7",
+        date: "1/29 五",
+        title: "旭川 → 札幌薄野 → 入住薄野飯店＋薄野美食",
+        stay: "薄野區飯店（待預訂）",
+        estSpend: "約 ¥22,000–¥30,000（2人含 JR＋地鐵約 ¥11,000）",
+        items: [
+          { time: "10:30–12:00", title: "JR 特急 Kamui/Lilac → 札幌站", note: "全車指定席建議提前劃位；約 1h25m–1h35m，2 人約 ¥10,500。" },
+          { time: "12:15–13:00", title: "地鐵南北線 → 薄野站並寄放行李", note: "約 5 分鐘＋步行；2 人約 ¥460，前往預訂的薄野飯店。", maps: [{ label: "薄野站", q: "Susukino Station Sapporo" }] },
+          { time: "13:00–17:30", title: "薄野／狸小路／大通公園逛街與午餐", note: "可考慮札幌場外市場 まるさん亭 皇帝蟹或 かにざんまい 放題。", maps: [
+            { label: "大通公園", q: "Odori Park Sapporo" },
+            { label: "札幌場外市場 まるさん亭", q: "まるさん亭 札幌場外市場" }
+          ]},
+          { time: "18:30–22:00", title: "薄野晚餐與夜間散步", note: "安排烤肉、燒肉、手信採買或佐藤深夜芭菲。", maps: [{ label: "薄野交差點", q: "Susukino Crossing Sapporo" }] }
+        ]
+      },
+      {
+        day: "Day 8",
+        date: "1/30 六",
+        title: "薄野／札幌最後採買 → 新千歲機場 → HB881 返港",
+        stay: "返回香港",
+        estSpend: "約 ¥12,000–¥18,000（2人含機場 JR 約 ¥2,400）",
+        items: [
+          { time: "09:30–11:00", title: "退房、寄放行李與最後採買", note: "把握上午補齊伴手禮與早午餐。" },
+          { time: "12:00–13:00", title: "JR 快速 Airport → 新千歲機場", note: "約 37–40 分鐘，2 人約 ¥2,400；16:15 起飛建議最遲 13:00 前到機場。", maps: [{ label: "新千歲機場", q: "New Chitose Airport" }] },
+          { time: "13:00–21:30", title: "辦理登機、機場伴手禮＆搭乘 HB881 返港", note: "可留意 BLUE POND 焦糖甜點新千歲機場店；21:30 抵香港。" }
+        ]
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: "c1", text: "護照、Visit Japan Web 登錄截圖、機票與飯店確認單" },
+      { id: "c2", text: "旅遊保險（確認含滑雪保障＋航班延誤等旅遊不便險）" },
+      { id: "c3", text: "滑雪教練預約＆租借雪具安排（確認富良野 ZONE 或北之峰 ZONE）" },
+      { id: "c4", text: "防水滑雪手套、滑雪襪（分左右腳）、護目鏡／雪鏡、脖圍／面罩" },
+      { id: "c5", text: "單板護臀墊（砵仔糕墊）、護腕／護具全套、滑雪底層／中層／雪衣雪褲" },
+      { id: "c6", text: "日常玉米式穿搭衣物、防滑防水冬鞋（Vibram 或冰爪）、毛帽、圍巾" },
+      { id: "c7", text: "保濕乳液／Curel 美容油、面膜、護唇膏、護髮用品、暖包（鞋用／非直接貼膚）" },
+      { id: "c8", text: "口罩、流感／感冒／腸胃常備藥、行動電源（低溫必備）、日圓現金與上網卡" }
+    ];
+
+    // 渲染日期列與當日行程
+    const dayStrip = document.getElementById("dayStrip");
+    const dayContent = document.getElementById("dayContent");
+    let currentDayIndex = 0;
+
+    function renderDayStrip() {
+      dayStrip.innerHTML = DAYS.map((d, idx) => `
+        <button class="day-pill ${idx === currentDayIndex ? "active" : ""}" data-idx="${idx}">
+          ${d.day}
+          <span>${d.date}</span>
+        </button>
+      `).join("");
+
+      dayStrip.querySelectorAll(".day-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentDayIndex = Number(btn.dataset.idx);
+          renderDayStrip();
+          renderDayContent();
+        });
+      });
+    }
+
+    function renderDayContent() {
+      const d = DAYS[currentDayIndex];
+      const timelineHtml = d.items.map(it => {
+        const mapsHtml = it.maps
+          ? `<div class="btn-row">${it.maps.map(m =>
+              `<a class="map-btn" href="https://maps.google.com/?q=${encodeURIComponent(m.q)}" target="_blank" rel="noopener">📍 ${m.label}</a>`
+            ).join("")}</div>`
+          : "";
+        return `
+          <div class="timeline-item">
+            <div class="time-label">${it.time}</div>
+            <div class="activity-title">${it.title}</div>
+            <div class="activity-note">${it.note}</div>
+            ${mapsHtml}
+          </div>
+        `;
+      }).join("");
+
+      dayContent.innerHTML = `
+        <div class="card">
+          <h2 class="card-title">${d.day}（${d.date}）<span class="tag">${d.stay}</span></h2>
+          <p class="card-subtitle"><strong>${d.title}</strong></p>
+          ${timelineHtml}
+          <div class="alert-box">
+            <strong>當日花費參考：</strong>${d.estSpend}
+          </div>
+        </div>
+      `;
+    }
+
+    // 底部導航切換
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".section");
+    navBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        navBtns.forEach(b => b.classList.toggle("active", b === btn));
+        sections.forEach(sec => sec.classList.toggle("active", sec.id === target));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // 行李分頁內切換
+    const subTabs = document.querySelectorAll(".sub-tab");
+    const subPanels = {
+      checklist: document.getElementById("sub-checklist"),
+      outfit: document.getElementById("sub-outfit"),
+      notes: document.getElementById("sub-notes")
+    };
+    subTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.sub;
+        subTabs.forEach(t => t.classList.toggle("active", t === tab));
+        Object.keys(subPanels).forEach(k => {
+          subPanels[k].style.display = k === key ? "block" : "none";
+        });
+      });
+    });
+
+    // 清單狀態存取
+    const STORAGE_KEY = "hokkaido_2027_checklist_v1";
+    let savedChecks = {};
+    try {
+      savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      savedChecks = {};
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = !!savedChecks[item.id];
+        return `
+          <label class="check-item ${checked ? "done" : ""}">
+            <input type="checkbox" data-id="${item.id}" ${checked ? "checked" : ""} />
+            <span>${item.text}</span>
+          </label>
+        `;
+      }).join("");
+
+      container.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          savedChecks[cb.dataset.id] = cb.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
+          } catch (e) {}
+          renderChecklist();
+        });
+      });
+    }
+
+    renderDayStrip();
+    renderDayContent();
+    renderChecklist();
+  </script>
+</body>
+</html>
